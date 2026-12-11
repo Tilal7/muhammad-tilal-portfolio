@@ -28,7 +28,7 @@ Most portfolio templates share the same shortcuts — purple-to-blue gradient te
 | Experience | Freelance Data Science & ML Developer role (2023–present) and current BSc Computer Science studies at Iqra University (Feb 2025–present) |
 | Selected work | Three case studies: AI Workout Recommendation Website, Credit Card Fraud Detection, Face & Mask Detection |
 | Contact | Direct contact details + a working form that opens a pre-filled email (no backend needed for a static site) |
-| Footer | GitHub, email, back-to-top |
+| Footer | GitHub, LinkedIn, email, back-to-top |
 
 ## Tech
 
@@ -85,6 +85,6 @@ One long full-page capture per device, plus a cropped image per section in [scre
 ## Contact
 
 - Email: talalshahzad00@gmail.com
-- Phone: +92 322 3397967
 - GitHub: [github.com/Tilal7](https://github.com/Tilal7)
+- LinkedIn: [linkedin.com/in/talal-shahzad-0a8151308](https://www.linkedin.com/in/talal-shahzad-0a8151308)
 - Location: Karachi, Pakistan
