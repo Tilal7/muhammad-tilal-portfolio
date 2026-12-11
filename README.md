@@ -14,7 +14,7 @@ Most portfolio templates share the same shortcuts — purple-to-blue gradient te
 - **One committed palette, no gradients.** Warm ink (`#0e0d0c`) and paper cream (`#f5efe4`), alternating section by section, with a single burnt-orange accent (`#ff5a36`) used sparingly for emphasis — not purple, not a glow.
 - **Type does the heavy lifting.** [Fraunces](https://fonts.google.com/specimen/Fraunces) (a serif with real character) for headings, [Work Sans](https://fonts.google.com/specimen/Work+Sans) for body copy, [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) for labels and tags — no default Inter/system-ui, no mixed serif/sans mid-sentence.
 - **A real interactive background, not a decorative one.** The canvas behind the dark sections (`assets/js/script.js`) is a small particle simulation that reacts to the cursor/touch — particles are nudged away from the pointer and glow the accent color near it. It's hand-written with the Canvas API, not a copy-pasted "dot grid" or blurred blob.
-- **Project visuals are honest.** There are no fabricated product screenshots or fake "live demo" links for the three projects below — each one gets a small generative sketch (also hand-drawn on canvas) that abstractly represents what the project does, instead of pretending there's a polished screenshot that doesn't exist.
+- **Project visuals are honest.** There are no fabricated product screenshots, fake "live demo" buttons, or source links to repos that don't exist for the three projects below — each one gets a small generative sketch (hand-drawn on canvas) that abstractly represents what the project does, instead of pretending there's a polished screenshot or public repo that doesn't exist.
 - **One small border-radius, used consistently** (7px) — not a mix of sharp and `rounded-2xl` everywhere.
 - **No invented stats, no fake testimonials, no checkmark bullet lists.** Every claim on the page is something from my actual CV.
 
@@ -25,7 +25,7 @@ Most portfolio templates share the same shortcuts — purple-to-blue gradient te
 | Hero | Name, role, a one-paragraph introduction, portrait, CTAs |
 | About | Short bio — education (Iqra University, previously KIET), freelance background, a bit of personal context |
 | Skills | Technical skills grouped by category, as they appear on my CV |
-| Experience | Freelance Data Science & ML Developer role, 2023–present |
+| Experience | Freelance Data Science & ML Developer role (2023–present) and current BSc Computer Science studies at Iqra University (Feb 2025–present) |
 | Selected work | Three case studies: AI Workout Recommendation Website, Credit Card Fraud Detection, Face & Mask Detection |
 | Contact | Direct contact details + a working form that opens a pre-filled email (no backend needed for a static site) |
 | Footer | GitHub, email, back-to-top |
@@ -65,16 +65,21 @@ muhammad-tilal-portfolio/
 │   └── resume/Muhammad_Tilal_Shahzad_Gill_Resume.pdf
 ├── screenshots/
 │   ├── desktop-full-page.png
-│   └── mobile-full-page.png
+│   ├── mobile-full-page.png
+│   └── sections/
+│       ├── desktop/   (01-hero, 02-about, 03-skills, 04-experience, 05-work, 06-contact, 07-footer)
+│       └── mobile/    (same breakdown)
 └── README.md
 ```
 
 ## Screenshots
 
-**Desktop**
+One long full-page capture per device, plus a cropped image per section in [screenshots/sections/](screenshots/sections/) for a closer look at each part individually.
+
+**Desktop — full page**
 ![Desktop screenshot](screenshots/desktop-full-page.png)
 
-**Mobile**
+**Mobile — full page**
 ![Mobile screenshot](screenshots/mobile-full-page.png)
 
 ## Contact
