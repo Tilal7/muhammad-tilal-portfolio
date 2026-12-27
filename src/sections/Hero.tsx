@@ -1,82 +1,80 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { SignalAnchor } from '../components/SignalAnchor'
 import { LinkButton } from '../components/Button'
 import { personal } from '../data/personal'
 import { gsap } from '../motion/gsapSetup'
 import { useReducedMotion } from '../motion/useReducedMotion'
 
+interface DelayStyle extends CSSProperties {
+  '--rise-delay': string
+}
+
+const delayStyle = (index: number): DelayStyle => ({ '--rise-delay': `${0.15 + index * 0.08}s` })
+
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null)
   const reducedMotion = useReducedMotion()
 
+  // Decorative-only: the aperture ring, the light sweep, and a very subtle
+  // portrait scale-settle. Nothing here ever controls whether the name,
+  // role, lede, portrait or CTAs are visible — those are always visible by
+  // default in plain CSS (see hero.css), so a slow/interrupted/failed
+  // animation can never hide essential content.
   useEffect(() => {
+    if (reducedMotion) return
     const root = rootRef.current
     if (!root) return
 
-    const heading = root.querySelectorAll<HTMLElement>('.hero-line')
-    const fadeTargets = root.querySelectorAll<HTMLElement>('[data-hero-fade]')
-    const frame = root.querySelector<HTMLElement>('.portrait-frame')
-    const aperture = root.querySelector<HTMLElement>('.portrait-aperture')
-    const sheen = root.querySelector<HTMLElement>('.portrait-sheen')
+    const ctx = gsap.context(() => {
+      const img = root.querySelector('.portrait-frame img')
+      const aperture = root.querySelector('.portrait-aperture')
+      const sheen = root.querySelector('.portrait-sheen')
+      if (!img || !aperture || !sheen) return
 
-    if (reducedMotion) {
-      const targets = [...heading, ...fadeTargets, frame, aperture, sheen].filter(
-        (el): el is HTMLElement => el !== null,
-      )
-      gsap.set(targets, { clearProps: 'all' })
-      return
-    }
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } })
+      tl.from(img, { scale: 1.08, duration: 1.3, ease: 'power3.out' }, 0)
+        .fromTo(
+          aperture,
+          { opacity: 0, rotate: -18 },
+          { opacity: 1, rotate: 0, duration: 0.5 },
+          0.1,
+        )
+        .to(aperture, { opacity: 0, rotate: 16, duration: 0.7, ease: 'power2.in' }, 0.55)
+        .fromTo(
+          sheen,
+          { xPercent: -130, opacity: 0 },
+          { xPercent: 130, opacity: 0.8, duration: 0.9, ease: 'power2.inOut' },
+          0.2,
+        )
+        .to(sheen, { opacity: 0, duration: 0.3 }, '>-0.3')
+    }, root)
 
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-
-    tl.set(frame, { clipPath: 'circle(8% at 50% 38%)' })
-      .set(aperture, { opacity: 1, rotate: -18 })
-      .from(
-        heading,
-        { yPercent: 115, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power4.out' },
-        0.1,
-      )
-      .to(frame, { clipPath: 'circle(150% at 50% 38%)', duration: 1.1, ease: 'power3.inOut' }, 0.25)
-      .to(aperture, { opacity: 0, rotate: 12, duration: 0.9, ease: 'power2.out' }, 0.3)
-      .fromTo(
-        sheen,
-        { xPercent: -130, opacity: 0.8 },
-        { xPercent: 130, opacity: 0, duration: 1, ease: 'power2.inOut' },
-        0.5,
-      )
-      .from(
-        fadeTargets,
-        { y: 18, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out' },
-        0.55,
-      )
-
-    return () => {
-      tl.kill()
-    }
+    return () => ctx.revert()
   }, [reducedMotion])
 
   return (
     <section className="hero" id="top" ref={rootRef}>
       <div className="shell hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow" data-hero-fade>
-            Scene 01 — Identity
-          </p>
           <h1 className="hero-name" aria-label={personal.fullName}>
             <span className="hero-line-wrap">
-              <span className="hero-line">Muhammad Tilal</span>
+              <span className="hero-line" style={delayStyle(0)}>
+                Muhammad Tilal
+              </span>
             </span>
             <span className="hero-line-wrap">
-              <span className="hero-line">Shahzad&nbsp;Gill</span>
+              <span className="hero-line" style={delayStyle(1)}>
+                Shahzad&nbsp;Gill
+              </span>
             </span>
           </h1>
-          <p className="hero-role" data-hero-fade>
+          <p className="hero-role rise" style={delayStyle(2)}>
             {personal.positioning}
           </p>
-          <p className="hero-lede" data-hero-fade>
+          <p className="hero-lede rise" style={delayStyle(3)}>
             {personal.heroLede}
           </p>
-          <div className="hero-actions" data-hero-fade>
+          <div className="hero-actions rise" style={delayStyle(4)}>
             <LinkButton href="#work" variant="solid">
               See the work
             </LinkButton>
@@ -86,7 +84,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-portrait" data-hero-fade>
+        <div className="hero-portrait rise" style={delayStyle(2)}>
           <div className="portrait-frame">
             <img
               src={personal.portraitPath}
@@ -107,7 +105,7 @@ export function Hero() {
                 x2="100"
                 y2="6"
                 transform={`rotate(${i * 30} 100 100)`}
-                stroke="var(--c-mint)"
+                stroke="var(--signal-core)"
                 strokeWidth="1"
               />
             ))}
