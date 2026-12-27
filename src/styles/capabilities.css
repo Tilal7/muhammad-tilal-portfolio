@@ -23,29 +23,29 @@
 }
 
 .network-line {
-  stroke: color-mix(in srgb, var(--c-grey) 50%, transparent);
+  stroke: color-mix(in srgb, var(--c-stone) 50%, transparent);
   stroke-width: 0.4;
   transition: stroke var(--duration-base) var(--ease-signal);
 }
 
 .network-line.is-active {
-  stroke: var(--c-blue);
+  stroke: var(--accent-deep);
   stroke-width: 0.7;
 }
 
 .network-hub {
-  fill: var(--c-paper);
+  fill: var(--c-ivory);
 }
 
 .network-node {
-  fill: var(--c-grey);
+  fill: var(--c-stone);
   transition:
     fill var(--duration-base) var(--ease-signal),
     r var(--duration-base) var(--ease-signal);
 }
 
 .network-node.is-active {
-  fill: var(--c-blue);
+  fill: var(--accent-deep);
 }
 
 .capability-tabs {
@@ -57,19 +57,19 @@
 
 .capability-tab {
   padding: var(--space-2xs) var(--space-sm);
-  border: 1px solid color-mix(in srgb, var(--c-paper) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c-ivory) 20%, transparent);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--c-grey);
+  color: var(--ink-on-dark-dim);
   transition:
     color var(--duration-fast) var(--ease-signal),
     border-color var(--duration-fast) var(--ease-signal);
 }
 
 .capability-tab.is-active {
-  color: var(--c-blue);
-  border-color: var(--c-blue);
+  color: var(--signal-core);
+  border-color: var(--signal-core);
 }
 
 .capability-panel {

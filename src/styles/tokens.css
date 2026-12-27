@@ -1,27 +1,33 @@
 :root {
-  /* THE SIGNAL — colour system */
-  --c-obsidian: #101416;
-  --c-charcoal: #171c1e;
-  --c-paper: #f1f0e9;
-  --c-paper-dim: #e8e6da;
-  --c-grey: #9ba6a4;
-  --c-grey-dim: #5b6563;
-  --c-mint: #78e4c2;
-  --c-mint-dim: #4fae92;
-  --c-blue: #6cb4ec;
-  --c-amber: #e8a33d;
+  /* THE SIGNAL — colour system. Every pairing below is checked against
+     WCAG AA (4.5:1 normal text / 3:1 large text or non-text) — see
+     docs/DESIGN_SYSTEM.md for the actual computed ratios. Coral in
+     particular is bright enough to glow convincingly as "the signal" but
+     fails contrast as text on a light surface, so it is never used as
+     text on --c-ivory — only on dark surfaces, or as a non-text accent
+     (borders, fills, glows) anywhere. */
+  --c-obsidian: #151419;
+  --c-graphite: #343238;
+  --c-ivory: #f6f2ea;
+  --c-ivory-dim: #ece5d6;
+  --c-stone: #77736d;
+  --c-stone-dim: #a6a19a;
+  --c-vermilion: #c23b2b;
+  --c-coral: #ff765f;
 
   /* Semantic surfaces */
   --surface-dark: var(--c-obsidian);
-  --surface-dark-alt: var(--c-charcoal);
-  --surface-light: var(--c-paper);
-  --ink-on-dark: var(--c-paper);
-  --ink-on-dark-dim: var(--c-grey);
+  --surface-dark-alt: var(--c-graphite);
+  --surface-light: var(--c-ivory);
+  --ink-on-dark: var(--c-ivory);
+  --ink-on-dark-dim: var(--c-stone-dim);
   --ink-on-light: var(--c-obsidian);
-  --ink-on-light-dim: var(--c-grey-dim);
-  --signal-core: var(--c-mint);
-  --accent-compute: var(--c-blue);
-  --accent-warm: var(--c-amber);
+  --ink-on-light-dim: var(--c-graphite);
+  /* The Signal's own colour — dark-surface / non-text use only. */
+  --signal-core: var(--c-coral);
+  /* Text-safe accent for light surfaces (4.76:1 on ivory) and large
+     emphasis on dark surfaces. */
+  --accent-deep: var(--c-vermilion);
 
   /* Type */
   --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;

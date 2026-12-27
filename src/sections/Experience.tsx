@@ -5,8 +5,7 @@ export function Experience() {
   return (
     <section className="section section-dark experience-section" id="experience">
       <div className="shell">
-        <p className="eyebrow reveal">Scene 05 — Experience</p>
-        <h2 className="section-title reveal">Where the time went</h2>
+        <h2 className="section-title reveal">Experience</h2>
 
         <ol className="timeline reveal">
           {timeline.map((entry) => (

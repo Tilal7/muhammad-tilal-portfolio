@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { SignalAnchor } from '../components/SignalAnchor'
 import { projects } from '../data/projects'
 import { gsap } from '../motion/gsapSetup'
+import { SIGNAL_SCENE_EVENT } from '../motion/SignalLayer'
 import { useReducedMotion } from '../motion/useReducedMotion'
 
 const linkStatusLabel: Record<string, string> = {
@@ -18,6 +19,20 @@ export function Work() {
   const baseId = useId()
   const reducedMotion = useReducedMotion()
   const active = projects[activeIndex]!
+  const [pulseKey, setPulseKey] = useState(0)
+
+  // Re-run the pipeline pulse whenever the project changes, and once more
+  // when the signal itself arrives at this section -- the engineering
+  // scene greeting the visitor with its own system running once.
+  useEffect(() => {
+    if (reducedMotion) return
+    const onScene = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string }>).detail
+      if (detail?.id === 'work') setPulseKey((k) => k + 1)
+    }
+    window.addEventListener(SIGNAL_SCENE_EVENT, onScene)
+    return () => window.removeEventListener(SIGNAL_SCENE_EVENT, onScene)
+  }, [reducedMotion])
 
   useEffect(() => {
     if (reducedMotion) return
@@ -41,7 +56,7 @@ export function Work() {
     return () => {
       tween.kill()
     }
-  }, [activeIndex, reducedMotion])
+  }, [activeIndex, pulseKey, reducedMotion])
 
   const onKeyDown = (event: KeyboardEvent) => {
     const lastIndex = projects.length - 1
@@ -63,11 +78,9 @@ export function Work() {
   return (
     <section className="section section-dark work-section" id="work">
       <div className="shell">
-        <p className="eyebrow reveal">Scene 03 — Engineering</p>
         <h2 className="section-title reveal">Selected work</h2>
         <p className="work-intro reveal">
-          Three to six strong case studies beat a long grid of thin ones. Each has its own real
-          constraints and a pipeline diagram showing how input actually becomes output.
+          Each project below includes a pipeline diagram showing how input actually becomes output.
         </p>
 
         <div className="workbench reveal">

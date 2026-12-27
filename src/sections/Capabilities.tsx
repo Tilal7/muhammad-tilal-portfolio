@@ -1,6 +1,9 @@
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { SignalAnchor } from '../components/SignalAnchor'
 import { skillGroups } from '../data/skills'
+import { gsap } from '../motion/gsapSetup'
+import { SIGNAL_SCENE_EVENT } from '../motion/SignalLayer'
+import { useReducedMotion } from '../motion/useReducedMotion'
 
 const NODE_POSITIONS = [
   { x: 50, y: 10 },
@@ -13,7 +16,40 @@ const NODE_POSITIONS = [
 export function Capabilities() {
   const [activeIndex, setActiveIndex] = useState(0)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const svgRef = useRef<SVGSVGElement>(null)
   const baseId = useId()
+  const reducedMotion = useReducedMotion()
+
+  // When the signal reaches this section, ripple-activate the network
+  // nodes in sequence -- the "computational structure coming alive"
+  // moment, triggered by the signal's own arrival rather than looping
+  // on its own.
+  useEffect(() => {
+    if (reducedMotion) return
+    const svg = svgRef.current
+    if (!svg) return
+
+    const onScene = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string }>).detail
+      if (detail?.id !== 'capabilities') return
+
+      const nodes = svg.querySelectorAll('.network-node')
+      const lines = svg.querySelectorAll('.network-line')
+      gsap.fromTo(
+        nodes,
+        { scale: 1.9, transformOrigin: '50% 50%' },
+        { scale: 1, duration: 0.6, stagger: 0.07, ease: 'back.out(2)' },
+      )
+      gsap.fromTo(
+        lines,
+        { opacity: 0.1 },
+        { opacity: 1, duration: 0.5, stagger: 0.07, ease: 'power2.out' },
+      )
+    }
+
+    window.addEventListener(SIGNAL_SCENE_EVENT, onScene)
+    return () => window.removeEventListener(SIGNAL_SCENE_EVENT, onScene)
+  }, [reducedMotion])
 
   const onKeyDown = (event: KeyboardEvent) => {
     const lastIndex = skillGroups.length - 1
@@ -41,15 +77,14 @@ export function Capabilities() {
   return (
     <section className="section section-dark capabilities-section" id="capabilities">
       <div className="shell">
-        <p className="eyebrow reveal">Scene 02 — Intelligence</p>
-        <h2 className="section-title reveal">What I work with</h2>
+        <h2 className="section-title reveal">Capabilities</h2>
         <p className="capabilities-intro reveal">
-          Select a node to see what it covers and how it connects to real work — a map of
-          capability, not a progress-bar guess at mastery.
+          Select a category to see what it covers and the technologies behind it.
         </p>
 
         <div className="capabilities-map reveal">
           <svg
+            ref={svgRef}
             className="network-svg"
             viewBox="0 0 100 90"
             aria-hidden="true"

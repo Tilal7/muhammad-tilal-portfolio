@@ -10,8 +10,7 @@ export const about = {
 } as const
 
 export const language = {
-  title: 'Language Data & Transcription',
-  eyebrow: 'Scene 04 — Signal becomes sound',
+  title: 'Language data',
   intro:
     'Alongside software development, I do language-data work in Urdu and Punjabi — audio transcription and transcript review, following project-specific style and annotation guidelines.',
   capabilities: [

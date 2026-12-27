@@ -1,6 +1,9 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { SignalAnchor } from '../components/SignalAnchor'
 import { language } from '../data/content'
+import { gsap } from '../motion/gsapSetup'
+import { SIGNAL_SCENE_EVENT } from '../motion/SignalLayer'
+import { useReducedMotion } from '../motion/useReducedMotion'
 
 interface BarStyle extends CSSProperties {
   '--bar-h': string
@@ -16,11 +19,44 @@ const WAVEFORM_HEIGHTS = [
 ]
 
 export function Language() {
+  const waveformRef = useRef<HTMLDivElement>(null)
+  const reducedMotion = useReducedMotion()
+
+  // The waveform is always fully rendered at its real heights by default
+  // (see .waveform-bar in language.css) -- this only ever adds a one-shot
+  // "receiving a signal" pulse on top when the signal scene arrives, never
+  // a hidden starting state the pulse has to recover from.
+  useEffect(() => {
+    if (reducedMotion) return
+    const waveform = waveformRef.current
+    if (!waveform) return
+
+    const onScene = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string }>).detail
+      if (detail?.id !== 'language') return
+      const bars = waveform.querySelectorAll('.waveform-bar')
+      gsap.fromTo(
+        bars,
+        { scaleY: 1 },
+        {
+          scaleY: 1.18,
+          duration: 0.3,
+          stagger: { each: 0.012, from: 'center' },
+          yoyo: true,
+          repeat: 1,
+          ease: 'power2.out',
+        },
+      )
+    }
+
+    window.addEventListener(SIGNAL_SCENE_EVENT, onScene)
+    return () => window.removeEventListener(SIGNAL_SCENE_EVENT, onScene)
+  }, [reducedMotion])
+
   return (
     <section className="section section-light language-section" id="language">
       <div className="shell language-grid">
         <div className="language-copy reveal">
-          <p className="eyebrow">{language.eyebrow}</p>
           <h2 className="section-title">{language.title}</h2>
           <p className="language-intro">{language.intro}</p>
           <ul className="dash-list">
@@ -32,6 +68,7 @@ export function Language() {
         </div>
 
         <div
+          ref={waveformRef}
           className="waveform reveal"
           role="img"
           aria-label="Abstract decorative waveform illustration"

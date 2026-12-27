@@ -35,7 +35,9 @@
   content: '—';
   position: absolute;
   left: 0;
-  color: var(--c-mint-dim);
+  /* Vermilion reads at 4.76:1 on ivory -- coral would fail here, it only
+     works as an accent against the dark surfaces. */
+  color: var(--accent-deep);
 }
 
 .language-disclosure {
@@ -59,7 +61,11 @@
   flex: 1;
   height: var(--bar-h);
   min-width: 2px;
-  background: linear-gradient(to top, var(--c-mint-dim), var(--c-mint));
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--signal-core) 70%, black),
+    var(--signal-core)
+  );
   border-radius: 2px;
   transform-origin: bottom;
 }

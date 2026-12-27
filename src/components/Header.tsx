@@ -7,7 +7,9 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const firstLinkRef = useRef<HTMLAnchorElement>(null)
-  const sectionIds = navLinks.map((link) => link.href.replace('#', ''))
+  // "top" is tracked but has no nav link, so the hero correctly shows no
+  // active item instead of letting "About" be the first thing to match.
+  const sectionIds = ['top', ...navLinks.map((link) => link.href.replace('#', ''))]
   const activeId = useActiveSection(sectionIds)
 
   useEffect(() => {

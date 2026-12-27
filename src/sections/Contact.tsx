@@ -1,7 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { SignalAnchor } from '../components/SignalAnchor'
 import { LinkButton, Button } from '../components/Button'
 import { personal } from '../data/personal'
+import { gsap } from '../motion/gsapSetup'
+import { SIGNAL_SCENE_EVENT } from '../motion/SignalLayer'
+import { useReducedMotion } from '../motion/useReducedMotion'
 
 interface FormValues {
   name: string
@@ -15,6 +18,30 @@ export function Contact() {
   const [values, setValues] = useState<FormValues>(initialValues)
   const [errors, setErrors] = useState<Partial<FormValues>>({})
   const [status, setStatus] = useState('')
+  const arrivalRef = useRef<HTMLDivElement>(null)
+  const reducedMotion = useReducedMotion()
+
+  // The signal's actual arrival at its final destination -- one
+  // deliberate pulse through the rings, distinct from their quiet
+  // ambient idle animation.
+  useEffect(() => {
+    if (reducedMotion) return
+    const arrival = arrivalRef.current
+    if (!arrival) return
+
+    const onScene = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string }>).detail
+      if (detail?.id !== 'contact') return
+      gsap.fromTo(
+        arrival,
+        { scale: 1, opacity: 1 },
+        { scale: 1.6, opacity: 0.4, duration: 0.8, ease: 'power2.out', yoyo: true, repeat: 1 },
+      )
+    }
+
+    window.addEventListener(SIGNAL_SCENE_EVENT, onScene)
+    return () => window.removeEventListener(SIGNAL_SCENE_EVENT, onScene)
+  }, [reducedMotion])
 
   const validate = (): boolean => {
     const nextErrors: Partial<FormValues> = {}
@@ -48,7 +75,6 @@ export function Contact() {
     <section className="section section-light contact-section" id="contact">
       <div className="shell contact-grid">
         <div className="contact-intro reveal">
-          <p className="eyebrow">Scene 06 — Connection</p>
           <h2 className="section-title">Have something worth building? Let’s talk.</h2>
           <p>
             {personal.availability}. The fastest way to reach me is email — the form opens a message
@@ -153,7 +179,7 @@ export function Contact() {
         </form>
       </div>
 
-      <div className="arrival-rings" aria-hidden="true">
+      <div className="arrival-rings" ref={arrivalRef} aria-hidden="true">
         <span />
         <span />
         <span />

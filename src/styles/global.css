@@ -17,7 +17,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--surface-light);
+  /* Both the hero and the footer are obsidian -- matching the page's base
+     background to them means a stray sub-pixel rounding gap at either end
+     is invisible rather than a glaring light sliver against a dark edge. */
+  background: var(--surface-dark);
   color: var(--ink-on-light);
   font-family: var(--font-body);
   font-size: var(--fs-body);
@@ -80,7 +83,7 @@ body::before {
   top: -3rem;
   left: var(--space-sm);
   z-index: 100;
-  background: var(--c-mint);
+  background: var(--signal-core);
   color: var(--c-obsidian);
   padding: var(--space-2xs) var(--space-sm);
   border-radius: var(--radius-sm);
@@ -95,7 +98,7 @@ body::before {
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-mint);
+  outline: 2px solid var(--signal-core);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
@@ -122,16 +125,6 @@ body::before {
 .section-light {
   background: var(--surface-light);
   color: var(--ink-on-light);
-}
-
-.eyebrow {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--signal-core);
-  margin-bottom: var(--space-sm);
 }
 
 .section-title {

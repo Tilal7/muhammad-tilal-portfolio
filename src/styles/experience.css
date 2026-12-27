@@ -2,7 +2,7 @@
   margin-top: var(--space-xl);
   position: relative;
   padding-left: var(--space-lg);
-  border-left: 1px solid color-mix(in srgb, var(--c-amber) 30%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--signal-core) 30%, transparent);
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
@@ -19,8 +19,8 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--c-amber);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-amber) 18%, transparent);
+  background: var(--signal-core);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal-core) 18%, transparent);
 }
 
 .timeline-when {
@@ -28,12 +28,12 @@
   flex-direction: column;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--c-grey);
+  color: var(--ink-on-dark-dim);
   margin-bottom: var(--space-2xs);
 }
 
 .timeline-location {
-  color: var(--c-grey-dim);
+  color: var(--ink-on-dark-dim);
 }
 
 .timeline-body h3 {
@@ -43,7 +43,7 @@
 }
 
 .timeline-subtitle {
-  color: var(--c-amber);
+  color: var(--signal-core);
   font-size: 0.9rem;
   margin-top: var(--space-3xs);
   margin-bottom: var(--space-sm);
@@ -52,6 +52,12 @@
 .timeline-note {
   color: var(--ink-on-dark-dim);
   max-width: 60ch;
+}
+
+.experience-section .dash-list li::before {
+  /* Dark surface here -- coral passes 6.99:1, vermilion (the light-surface
+     choice in language.css) would fail at 3.45:1. */
+  color: var(--signal-core);
 }
 
 @media (min-width: 720px) {
