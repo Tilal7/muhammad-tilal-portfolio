@@ -10,7 +10,7 @@ Deliberately **not** carried over from the CV: the phone number. A `main`-branch
 
 ## Needs verification before publishing
 
-**The "Language Data & Transcription" section** (`src/data/content.ts`, `language` export) is the one section where the brief asked for detail (a specific platform, e.g. CrowdGen/Appen, with dates and responsibilities) that could not be verified from any available record — not the CV, not the existing site, not the repo's git history. Per your own instruction during this build ("generic truthful description, no fabricated specifics"), it currently describes the _capability_ only: Urdu/Punjabi audio transcription, transcript review, linguistic quality checking, following project-specific guidelines — with no named platform, employer, or date range.
+**The "Language data" section** (`src/data/content.ts`, `language` export) is the one section where the brief asked for detail (a specific platform, e.g. CrowdGen/Appen, with dates and responsibilities) that could not be verified from any available record — not the CV, not the existing site, not the repo's git history. Per your own instruction during this build ("generic truthful description, no fabricated specifics"), it currently describes the _capability_ only: Urdu/Punjabi audio transcription, transcript review, linguistic quality checking, following project-specific guidelines — with no named platform, employer, or date range.
 
 **Before this goes live**, decide one of:
 

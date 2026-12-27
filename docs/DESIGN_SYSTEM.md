@@ -1,43 +1,44 @@
 # Design system — THE SIGNAL
 
-## Palette
+## Palette (v2.1)
 
-Defined in `src/styles/tokens.css`. Two dark surfaces, one light surface, one signal colour, two sparingly-used accents — nothing else.
+Defined in `src/styles/tokens.css`. The original mint/blue/amber system was replaced after user review called it "generic" and flagged real readability problems. Every pairing below was checked against WCAG AA — see the ratios in the table, computed with the standard relative-luminance formula, not estimated.
 
-| Token                       | Value                 | Use                                                                        |
-| --------------------------- | --------------------- | -------------------------------------------------------------------------- |
-| `--c-obsidian`              | `#101416`             | Primary dark surface (hero, capabilities, work, experience)                |
-| `--c-charcoal`              | `#171c1e`             | Reserved secondary dark surface                                            |
-| `--c-paper`                 | `#f1f0e9`             | Light surface (about, language, contact) and text-on-dark                  |
-| `--c-grey` / `--c-grey-dim` | `#9ba6a4` / `#5b6563` | Secondary text, borders                                                    |
-| `--c-mint`                  | `#78e4c2`             | **The signal.** Hero, identity, engineering, language, contact             |
-| `--c-blue`                  | `#6cb4ec`             | Reserved for computational/network visuals — the Capabilities section only |
-| `--c-amber`                 | `#e8a33d`             | Reserved for warmth — the Experience timeline only                         |
+| Token           | Value     | Use                                                                                   | Verified contrast                                                              |
+| --------------- | --------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `--c-obsidian`  | `#151419` | Primary dark surface                                                                  | —                                                                              |
+| `--c-graphite`  | `#343238` | Secondary dark surface                                                                | —                                                                              |
+| `--c-ivory`     | `#f6f2ea` | Primary light surface                                                                 | —                                                                              |
+| `--c-stone`     | `#77736d` | Non-text borders/decoration on light surfaces                                         | 4.22:1 on ivory (fails small text AA — never used as small text there)         |
+| `--c-stone-dim` | `#a6a19a` | Secondary/dim text on **dark** surfaces                                               | 7.14:1 on obsidian                                                             |
+| `--c-vermilion` | `#c23b2b` | Text-safe accent on **light** surfaces; large-only emphasis on dark                   | 4.76:1 on ivory; 3.45:1 on obsidian (large text/non-text only)                 |
+| `--c-coral`     | `#ff765f` | **The signal's own colour** — dark-surface text/accent and all non-text glow/fill use | 6.99:1 on obsidian; **2.35:1 on ivory — never used as text on light surfaces** |
 
-Sections alternate dark/light down the page (hero dark → about light → capabilities dark → work dark → language light → experience dark → contact light) for editorial rhythm, not for decoration's sake — each transition is also a scene boundary in the signal's journey.
+Semantic layer: `--signal-core` = coral, `--accent-deep` = vermilion. `--ink-on-light-dim` resolves to graphite (11.33:1 on ivory), not stone — stone alone fails AA for body text at 4.22:1, so it's reserved for borders, large text and decoration.
 
-No gradients are used anywhere except the two deliberately small ones: the waveform bars (`language.css`) and the portrait's one-shot light-sweep on load (`hero.css`). Everything else is a flat fill or a 1px border.
+The signal stays coral through every scene except Capabilities, where it deepens to vermilion for the one deliberate "entering computational territory" shift (see `scenes.ts`) — not a different hue per section. Dropping the third (amber) accent from the original version was a deliberate simplification: fewer colours reads more authored, not less.
+
+Sections alternate dark/light down the page (hero dark → about light → capabilities dark → work dark → language light → experience dark → contact light). The page's `body` background is obsidian (matching the hero and footer, the first and last elements) specifically so that any sub-pixel layout rounding at either end is invisible rather than a glaring light sliver against a dark edge.
 
 ## Type
 
-Three families, each doing one job, self-hosted via `@fontsource`:
+Three families, self-hosted via `@fontsource`:
 
-- **Fraunces** (variable, incl. italic) — all headings, the pull-quote, the italic role line. A serif with enough character to carry the hero without needing an effect to do the work.
-- **Work Sans** — all body copy.
-- **IBM Plex Mono** — labels, eyebrows ("Scene 01 — Identity"), nav, buttons, tags. Anything that reads as a system label rather than prose.
+- **Fraunces** (variable, incl. italic) — all headings, the pull-quote, the italic role line.
+- **Work Sans** — body copy **and navigation** (the original nav used IBM Plex Mono throughout, which read as a generic "developer portfolio" tech-label aesthetic on user review; only genuinely technical labels — tags, pipeline stage names, the portrait caption — stay mono now).
+- **IBM Plex Mono** — tags, pipeline labels, the portrait caption, the footer copyright line. Reserved for things that are actually system/technical labels, not used for prose or navigation.
 
-Fluid sizing throughout via `clamp()` (`--fs-hero`, `--fs-h2`, `--fs-h3`, `--fs-body`, `--fs-lede` in `tokens.css`) — no separate mobile/desktop font-size overrides needed.
+## Headings
 
-## Spacing and layout
-
-An 8-step spacing scale (`--space-3xs` through `--space-2xl`) and a single `.shell` container (`max-width: 76rem`, fluid `clamp()` side padding) used by every section. Sections alternate `.section-dark` / `.section-light`; `.section` itself carries the vertical rhythm (`padding-block: var(--space-xl)`) and `scroll-margin-top` so anchor navigation never hides a section's heading under the fixed header.
+No eyebrow labels, no "Scene 0X" prefixes, no repeated subtitle template above every `<h2>`. Direct, specific titles only: About, Capabilities, Selected work, Language data, Experience, and the contact section's own closing line. This was a direct response to user feedback that the repeated eyebrow/number pattern read as a template rather than an authored page — removed everywhere, not just toned down.
 
 ## Anti-slop checklist — what was deliberately avoided
 
-Per the brief's own list: no purple/blue gradient backgrounds, no glassmorphism, no identical rounded cards repeated section to section, no floating decorative spheres, no fake skill percentage bars (capabilities are a selectable map, not a progress bar), no fake terminal, no bento grid, no badge/pill soup, no fake client logos, no fake stats or counters, no typewriter effect, no glowing-border-on-everything, no identical fade-up on every single element (the reveal system is deliberately restrained — see `MOTION_SYSTEM.md`), no fake testimonials, no stock imagery. The one real photograph (the portrait) is the only image used as imagery; every other visual is original linework, an SVG network diagram, an SVG pipeline diagram, or CSS-driven waveform bars.
+No purple/blue gradient backgrounds, no glassmorphism, no identical rounded cards repeated section to section, no floating decorative spheres, no fake skill percentage bars, no fake terminal, no bento grid, no badge/pill soup, no fake client logos, no fake stats or counters, no typewriter effect, no glowing-border-on-everything, no fake testimonials, no stock imagery, no repeated eyebrow/section-number heading template. The one real photograph (the portrait) is the only image used as imagery; every other visual is original linework, an SVG network diagram, an SVG pipeline diagram, or CSS-driven waveform bars.
 
 ## Where to change things
 
-- **Colour or type tokens:** `src/styles/tokens.css` only — every section stylesheet consumes these as `var(...)`, nothing hardcodes a hex value outside this file (check before adding new colours).
+- **Colour or type tokens:** `src/styles/tokens.css` only. Before adding a new colour, compute its contrast against both `--c-obsidian` and `--c-ivory` the same way `docs/QA_REPORT.md` documents — don't eyeball it.
 - **A new section's look:** add `src/styles/<section>.css`, import it from `src/index.css` in the same position as the others.
-- **Buttons:** `src/components/Button.tsx` + the `.btn`/`.btn-solid`/`.btn-outline`/`.btn-ghost` rules in `src/styles/components.css` — there are exactly three variants, resist adding a fourth without a real need.
+- **Buttons:** `src/components/Button.tsx` + `.btn`/`.btn-solid`/`.btn-outline`/`.btn-ghost` in `src/styles/components.css`.
+- **Favicon:** `public/favicon.svg` — a hand-drawn "M" monogram (three stroked line segments, not a text glyph, so it stays crisp at 16px) with the signal's coral dot as an accent. Edit the raw path coordinates directly; there's no build step for it.
