@@ -17,11 +17,23 @@
 }
 
 .signal-path {
-  stroke: var(--c-grey);
+  stroke: var(--c-stone);
   stroke-width: 1;
   stroke-dasharray: 2 7;
   opacity: 0.16;
   vector-effect: non-scaling-stroke;
+}
+
+.signal-trail {
+  fill: var(--signal-core);
+  transition: fill var(--duration-slow) var(--ease-signal);
+}
+
+.signal-ring {
+  stroke: var(--signal-core);
+  stroke-width: 1;
+  opacity: 0.45;
+  transition: stroke var(--duration-slow) var(--ease-signal);
 }
 
 .signal-dot {
