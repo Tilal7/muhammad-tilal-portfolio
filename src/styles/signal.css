@@ -1,0 +1,43 @@
+#page-wrapper {
+  position: relative;
+}
+
+.signal-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.signal-svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.signal-path {
+  stroke: var(--c-grey);
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+  opacity: 0.16;
+  vector-effect: non-scaling-stroke;
+}
+
+.signal-dot {
+  fill: var(--signal-core);
+  transition:
+    fill var(--duration-slow) var(--ease-signal),
+    r var(--duration-base) var(--ease-signal);
+}
+
+.signal-glow {
+  fill: var(--signal-core);
+  transition: fill var(--duration-slow) var(--ease-signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-path {
+    stroke-dasharray: none;
+  }
+}
