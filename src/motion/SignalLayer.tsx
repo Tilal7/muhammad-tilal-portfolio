@@ -155,6 +155,14 @@ export function SignalLayer() {
       ScrollTrigger.refresh()
     }
 
+    // Deliberately synchronous, not deferred: a version of this that ran
+    // build() on the next requestAnimationFrame was tried (to let the
+    // hero's first paint happen uncontested), but it reordered this
+    // effect to run *after* useHashScroll's scrollIntoView() instead of
+    // before it -- ScrollTrigger.refresh()'s own recalculation then reset
+    // the scroll position it had just set, breaking direct #hash deep
+    // links outright. A load-bearing feature beats a paint-timing
+    // micro-optimisation; see docs/MOTION_SYSTEM.md.
     build()
 
     const resizeObserver = new ResizeObserver(() => {

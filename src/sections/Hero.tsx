@@ -9,7 +9,10 @@ interface DelayStyle extends CSSProperties {
   '--rise-delay': string
 }
 
-const delayStyle = (index: number): DelayStyle => ({ '--rise-delay': `${0.15 + index * 0.08}s` })
+// Starts at 0 deliberately: the name is the single most important thing
+// on the page, and it shouldn't wait on a cascade delay on top of
+// React's own mount time before it starts appearing.
+const delayStyle = (index: number): DelayStyle => ({ '--rise-delay': `${index * 0.07}s` })
 
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null)

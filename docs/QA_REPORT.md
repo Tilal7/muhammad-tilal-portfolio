@@ -14,6 +14,10 @@ The user opened the v2.0 build themselves and reported a release-blocking defect
 6. **"The signal feels like a tiny decorative dot."** Upgraded to a five-circle comet trail with a larger glow, plus `SignalLayer` now dispatches a `signal:scene` event that Capabilities, Work, Language and Contact each listen for to run a one-shot arrival flourish (network nodes rippling alive, pipeline pulse running unprompted, waveform bars pulsing, arrival rings getting one deliberate stronger pulse). Full detail in `docs/MOTION_SYSTEM.md`.
 7. **Missing favicon.** `public/favicon.svg` replaced with an original hand-drawn "M" monogram (vector strokes, not text) plus the signal's coral dot — verified legible at 16/32/64/128px.
 
+### A regression caught by the test suite during this same round
+
+While investigating item 1 above, `SignalLayer`'s initial path build was changed to run on the next animation frame instead of synchronously, to stop its layout work (reading every anchor's position, calling `ScrollTrigger.refresh()`) from delaying the hero's first paint. Re-running the full test suite immediately after caught a real regression this introduced: deferring the build reordered it to run _after_ `useHashScroll`'s `scrollIntoView()` instead of before, and `ScrollTrigger.refresh()`'s own recalculation reset the scroll position that call had just set — direct `#hash` deep links stopped working outright, confirmed failing identically on all three browsers (not the single-browser pattern flaky tests show). Reverted; a working load-bearing feature matters more than a paint-timing micro-optimisation. Included here because this is exactly the discipline the hero bug itself should have had the first time — verify with the actual suite before calling a change done, not just visually.
+
 ## Pre-existing (v2.0) findings
 
 ## Method
