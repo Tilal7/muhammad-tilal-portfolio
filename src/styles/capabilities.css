@@ -1,0 +1,120 @@
+.capabilities-intro {
+  max-width: 56ch;
+  color: var(--ink-on-dark-dim);
+  margin-top: var(--space-sm);
+}
+
+.capabilities-map {
+  position: relative;
+  margin-top: var(--space-xl);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.capabilities-map > * {
+  min-width: 0;
+}
+
+.network-svg {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  aspect-ratio: 100 / 90;
+}
+
+.network-line {
+  stroke: color-mix(in srgb, var(--c-grey) 50%, transparent);
+  stroke-width: 0.4;
+  transition: stroke var(--duration-base) var(--ease-signal);
+}
+
+.network-line.is-active {
+  stroke: var(--c-blue);
+  stroke-width: 0.7;
+}
+
+.network-hub {
+  fill: var(--c-paper);
+}
+
+.network-node {
+  fill: var(--c-grey);
+  transition:
+    fill var(--duration-base) var(--ease-signal),
+    r var(--duration-base) var(--ease-signal);
+}
+
+.network-node.is-active {
+  fill: var(--c-blue);
+}
+
+.capability-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  justify-content: center;
+}
+
+.capability-tab {
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid color-mix(in srgb, var(--c-paper) 20%, transparent);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--c-grey);
+  transition:
+    color var(--duration-fast) var(--ease-signal),
+    border-color var(--duration-fast) var(--ease-signal);
+}
+
+.capability-tab.is-active {
+  color: var(--c-blue);
+  border-color: var(--c-blue);
+}
+
+.capability-panel {
+  max-width: 60ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.capability-panel h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  margin-bottom: var(--space-2xs);
+}
+
+.capability-panel p {
+  color: var(--ink-on-dark-dim);
+  margin-bottom: var(--space-sm);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  justify-content: center;
+}
+
+.tag-list li {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  padding: var(--space-3xs) var(--space-xs);
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 880px) {
+  .capabilities-map {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .capability-tabs,
+  .capability-panel {
+    text-align: left;
+    justify-content: flex-start;
+    margin-inline: 0;
+  }
+}
