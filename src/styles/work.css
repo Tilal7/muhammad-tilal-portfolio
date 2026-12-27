@@ -89,7 +89,6 @@
   font-size: 0.7rem;
   color: var(--c-grey);
   margin-bottom: var(--space-lg);
-  counter-reset: pipeline;
 }
 
 .pipeline-labels li {

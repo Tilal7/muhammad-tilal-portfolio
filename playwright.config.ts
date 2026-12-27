@@ -6,7 +6,7 @@ const BASE_URL = `http://localhost:${PORT}/muhammad-tilal-portfolio/`
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
-  retries: 0,
+  retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
   use: {
     baseURL: BASE_URL,

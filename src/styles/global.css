@@ -44,11 +44,13 @@ h3,
 h4,
 p,
 ul,
+ol,
 figure {
   margin: 0;
 }
 
-ul {
+ul,
+ol {
   padding: 0;
   list-style: none;
 }

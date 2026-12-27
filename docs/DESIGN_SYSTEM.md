@@ -4,15 +4,15 @@
 
 Defined in `src/styles/tokens.css`. Two dark surfaces, one light surface, one signal colour, two sparingly-used accents — nothing else.
 
-| Token | Value | Use |
-|---|---|---|
-| `--c-obsidian` | `#101416` | Primary dark surface (hero, capabilities, work, experience) |
-| `--c-charcoal` | `#171c1e` | Reserved secondary dark surface |
-| `--c-paper` | `#f1f0e9` | Light surface (about, language, contact) and text-on-dark |
-| `--c-grey` / `--c-grey-dim` | `#9ba6a4` / `#5b6563` | Secondary text, borders |
-| `--c-mint` | `#78e4c2` | **The signal.** Hero, identity, engineering, language, contact |
-| `--c-blue` | `#6cb4ec` | Reserved for computational/network visuals — the Capabilities section only |
-| `--c-amber` | `#e8a33d` | Reserved for warmth — the Experience timeline only |
+| Token                       | Value                 | Use                                                                        |
+| --------------------------- | --------------------- | -------------------------------------------------------------------------- |
+| `--c-obsidian`              | `#101416`             | Primary dark surface (hero, capabilities, work, experience)                |
+| `--c-charcoal`              | `#171c1e`             | Reserved secondary dark surface                                            |
+| `--c-paper`                 | `#f1f0e9`             | Light surface (about, language, contact) and text-on-dark                  |
+| `--c-grey` / `--c-grey-dim` | `#9ba6a4` / `#5b6563` | Secondary text, borders                                                    |
+| `--c-mint`                  | `#78e4c2`             | **The signal.** Hero, identity, engineering, language, contact             |
+| `--c-blue`                  | `#6cb4ec`             | Reserved for computational/network visuals — the Capabilities section only |
+| `--c-amber`                 | `#e8a33d`             | Reserved for warmth — the Experience timeline only                         |
 
 Sections alternate dark/light down the page (hero dark → about light → capabilities dark → work dark → language light → experience dark → contact light) for editorial rhythm, not for decoration's sake — each transition is also a scene boundary in the signal's journey.
 
