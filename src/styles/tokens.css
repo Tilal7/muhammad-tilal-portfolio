@@ -1,0 +1,58 @@
+:root {
+  /* THE SIGNAL — colour system */
+  --c-obsidian: #101416;
+  --c-charcoal: #171c1e;
+  --c-paper: #f1f0e9;
+  --c-paper-dim: #e8e6da;
+  --c-grey: #9ba6a4;
+  --c-grey-dim: #5b6563;
+  --c-mint: #78e4c2;
+  --c-mint-dim: #4fae92;
+  --c-blue: #6cb4ec;
+  --c-amber: #e8a33d;
+
+  /* Semantic surfaces */
+  --surface-dark: var(--c-obsidian);
+  --surface-dark-alt: var(--c-charcoal);
+  --surface-light: var(--c-paper);
+  --ink-on-dark: var(--c-paper);
+  --ink-on-dark-dim: var(--c-grey);
+  --ink-on-light: var(--c-obsidian);
+  --ink-on-light-dim: var(--c-grey-dim);
+  --signal-core: var(--c-mint);
+  --accent-compute: var(--c-blue);
+  --accent-warm: var(--c-amber);
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-body: 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --fs-label: 0.75rem;
+  --fs-body: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  --fs-lede: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+  --fs-h2: clamp(2.25rem, 1.9rem + 1.5vw, 3.75rem);
+  --fs-h3: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --fs-hero: clamp(2.75rem, 1.9rem + 4vw, 6rem);
+
+  /* Rhythm */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1.25rem;
+  --space-md: 2rem;
+  --space-lg: 3.5rem;
+  --space-xl: 6rem;
+  --space-2xl: 9rem;
+
+  --shell-max: 76rem;
+  --shell-pad: clamp(1.25rem, 4vw, 3rem);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --ease-signal: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.45s;
+  --duration-slow: 0.9s;
+}

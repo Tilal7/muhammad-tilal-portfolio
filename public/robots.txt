@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tilal7.github.io/muhammad-tilal-portfolio/sitemap.xml
