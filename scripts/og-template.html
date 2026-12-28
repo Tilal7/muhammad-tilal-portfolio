@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'FrauncesLocal';
+        src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-standard-normal.woff2')
+          format('woff2-variations');
+        font-weight: 400 600;
+      }
+      @font-face {
+        font-family: 'PlexMonoLocal';
+        src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2')
+          format('woff2');
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        background: #151419;
+        position: relative;
+        overflow: hidden;
+        font-family: 'PlexMonoLocal', monospace;
+      }
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .content {
+        position: relative;
+        z-index: 1;
+        padding: 80px 90px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .name {
+        font-family: 'FrauncesLocal', Georgia, serif;
+        font-weight: 500;
+        color: #f6f2ea;
+        font-size: 84px;
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+      }
+      .role {
+        font-family: 'FrauncesLocal', Georgia, serif;
+        font-style: italic;
+        color: #ff765f;
+        font-size: 34px;
+        margin-top: 28px;
+        max-width: 900px;
+      }
+      .footer {
+        position: absolute;
+        bottom: 56px;
+        left: 90px;
+        color: #77736d;
+        font-size: 20px;
+      }
+      .dot {
+        position: absolute;
+        top: 140px;
+        right: 150px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ff765f;
+        box-shadow: 0 0 60px 20px rgba(255, 118, 95, 0.4);
+      }
+      .ring {
+        position: absolute;
+        top: 100px;
+        right: 110px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 118, 95, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grain"></div>
+    <div class="ring"></div>
+    <div class="dot"></div>
+    <div class="content">
+      <h1 class="name">Muhammad Tilal<br />Shahzad Gill</h1>
+      <p class="role">
+        Software Developer — Applied AI, Machine Learning &amp; Full-Stack Development
+      </p>
+    </div>
+    <p class="footer">tilal7.github.io/muhammad-tilal-portfolio</p>
+  </body>
+</html>

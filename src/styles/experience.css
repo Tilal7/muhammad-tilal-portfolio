@@ -1,0 +1,73 @@
+.timeline {
+  margin-top: var(--space-xl);
+  position: relative;
+  padding-left: var(--space-lg);
+  border-left: 1px solid color-mix(in srgb, var(--signal-core) 30%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.timeline-entry {
+  position: relative;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: calc(-1 * var(--space-lg) - 5px);
+  top: 0.4rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal-core);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal-core) 18%, transparent);
+}
+
+.timeline-when {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-on-dark-dim);
+  margin-bottom: var(--space-2xs);
+}
+
+.timeline-location {
+  color: var(--ink-on-dark-dim);
+}
+
+.timeline-body h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+.timeline-subtitle {
+  color: var(--signal-core);
+  font-size: 0.9rem;
+  margin-top: var(--space-3xs);
+  margin-bottom: var(--space-sm);
+}
+
+.timeline-note {
+  color: var(--ink-on-dark-dim);
+  max-width: 60ch;
+}
+
+.experience-section .dash-list li::before {
+  /* Dark surface here -- coral passes 6.99:1, vermilion (the light-surface
+     choice in language.css) would fail at 3.45:1. */
+  color: var(--signal-core);
+}
+
+@media (min-width: 720px) {
+  .timeline-entry {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-lg);
+  }
+
+  .timeline-entry > * {
+    min-width: 0;
+  }
+}

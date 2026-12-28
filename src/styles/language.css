@@ -1,0 +1,94 @@
+.language-grid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.language-grid > * {
+  /* Grid items default to min-width: auto, so the waveform's 50 flex
+     children would otherwise force this track wider than the viewport. */
+  min-width: 0;
+}
+
+.language-copy {
+  max-width: 54ch;
+}
+
+.language-intro {
+  margin-top: var(--space-sm);
+  color: var(--ink-on-light-dim);
+}
+
+.dash-list {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.dash-list li {
+  padding-left: var(--space-sm);
+  position: relative;
+}
+
+.dash-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  /* Vermilion reads at 4.76:1 on ivory -- coral would fail here, it only
+     works as an accent against the dark surfaces. */
+  color: var(--accent-deep);
+}
+
+.language-disclosure {
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-on-light-dim);
+}
+
+.waveform {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 180px;
+  padding: var(--space-md);
+  background: var(--c-obsidian);
+  border-radius: var(--radius-md);
+}
+
+.waveform-bar {
+  flex: 1;
+  height: var(--bar-h);
+  min-width: 2px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--signal-core) 70%, black),
+    var(--signal-core)
+  );
+  border-radius: 2px;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waveform-bar {
+    animation: waveform-breathe 3.6s ease-in-out infinite;
+    animation-delay: var(--bar-delay);
+  }
+}
+
+@keyframes waveform-breathe {
+  0%,
+  100% {
+    transform: scaleY(0.85);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (min-width: 880px) {
+  .language-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

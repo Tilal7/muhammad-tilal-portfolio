@@ -1,0 +1,19 @@
+@import '@fontsource-variable/fraunces/standard.css';
+@import '@fontsource-variable/fraunces/standard-italic.css';
+@import '@fontsource/work-sans/400.css';
+@import '@fontsource/work-sans/500.css';
+@import '@fontsource/work-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@import './styles/tokens.css';
+@import './styles/global.css';
+@import './styles/signal.css';
+@import './styles/components.css';
+@import './styles/hero.css';
+@import './styles/about.css';
+@import './styles/capabilities.css';
+@import './styles/work.css';
+@import './styles/language.css';
+@import './styles/experience.css';
+@import './styles/contact.css';

@@ -1,0 +1,33 @@
+.about-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.about-grid > * {
+  min-width: 0;
+}
+
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 62ch;
+}
+
+.about-body .pull {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-on-light);
+}
+
+.about-body p:not(.pull) {
+  color: var(--ink-on-light-dim);
+}
+
+@media (min-width: 960px) {
+  .about-grid {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+}
